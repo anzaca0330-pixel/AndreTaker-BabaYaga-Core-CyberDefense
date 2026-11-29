@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elecciones Colombia 2026 — Parte 3 (Transmisión & QR Duplicados) | AndreTaker</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; line-height: 1.65; }
+    .container { max-width: 980px; margin: 0 auto; background: #1e293b; border: 2px solid #f59e0b; border-radius: 6px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    h1 { color: #fbbf24; margin-top: 0; border-bottom: 2px solid #334155; padding-bottom: 12px; }
+    h2 { color: #38bdf8; margin-top: 26px; }
+    .badge { display: inline-block; background: #b45309; color: #fff; padding: 3px 10px; border-radius: 3px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+    .box { background: #0f172a; border-left: 4px solid #fbbf24; padding: 14px 18px; margin: 16px 0; border-radius: 3px; }
+    .btn { display: inline-block; background: #0284c7; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 4px; font-weight: bold; margin-right: 8px; margin-top: 8px; }
+    .btn-sec { background: #334155; color: #38bdf8; border: 1px solid #38bdf8; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 3px; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">EXPEDIENTE FORENSE COLOMBIA 2026 • PARTE 3 (TRANSMISIÓN & QR DUPLICADOS)</span>
+    <h1>📡 Transmisión Electoral, Ofuscación & Códigos QR Duplicados</h1>
+    <p>
+      Tercera entrega oficial de la investigación forense liderada por <strong>Andrea Zabala Cárcamo (AnZaCa / AndreTaker)</strong>, enfocada en la capa de transmisión digital (<code>AWS AppSync</code> / GraphQL <code>TransmissionCodesByStand</code>), la ofuscación/desofuscación de los flujos E-14 y la demostración pericial de <strong>clonación secuencial de códigos QR y arrays bloque a bloque</strong>.
+    </p>
+
+    <div class="box">
+      <strong>Documentos Periciales Base (Sellados en Septiembre de 2026 — Fiscalía NUC 110016000049202651911):</strong><br>
+      • <code>INFORME_TECNICO_OFUSCACION_Y_DESOFUSCACION_E14.md</code> (Análisis de arquitectura AWS AppSync y tráfico de transmisión).<br>
+      • <code>09_MAPEO_SECUENCIAL_CLUSTERS_QR_CLONADOS.md</code> (Identificación de clústeres secuenciales de QR repetidos).<br>
+      • <code>10_DEMOSTRACION_PERICIAL_CLONACION_ARRAYS_BUCLE_BLOQUE_A_BLOQUE.md</code> (Demostración algorítmica de replicación por bucle).<br>
+      • <code>11_INFORME_MAPEO_INDIVIDUALIZADO_MESAS_QR_DUPLICADOS.md</code> (Inventario individualizado mesa por mesa).
+    </div>
+
+    <h2>1. El Fenómeno de los Códigos QR Duplicados y Clonación de Arrays</h2>
+    <p>
+      En un proceso electoral íntegro, cada mesa de votación genera un código QR único vinculado irrepetiblemente a su identificación geográfica (departamento, municipio, zona, puesto, mesa) y a su acta física. El peritaje detectó <strong>clústeres secuenciales de mesas con códigos QR idénticos/duplicados</strong>, un comportamiento físicamente imposible bajo digitalización independiente en mesa, pero consistente con la <strong>clonación de arrays en bucle bloque a bloque</strong> dentro de la capa de software de transmisión.
+    </p>
+
+    <h2>2. Capa de Transmisión & Ofuscación Técnica (AWS AppSync)</h2>
+    <p>
+      La auditoría de red y estructura documentó las consultas GraphQL (<code>TransmissionCodesByStand</code>) y el flujo de ofuscación/desofuscación empleado en la publicación de las actas de transmisión, evidenciando cómo la capa intermedia digital se desacopla del soporte físico de papel custodiado en las bolsas de Claveros.
+    </p>
+
+    <h2>3. Integración con la Trilogía Forense Colombia 2026</h2>
+    <ul>
+      <li><strong>Parte 1:</strong> Hallazgo inicial en el <strong>Consulado de Los Ángeles</strong>.</li>
+      <li><strong>Parte 2:</strong> Expansión a <strong>todo el Exterior (Consulados), Delegados (121.960) y todo Claveros (117.993)</strong> + contraste binario 300 DPI RGB vs. 72 DPI 1bpc y Ley de Mebane 2BL.</li>
+      <li><strong>Parte 3 (esta página):</strong> Capa de <strong>Transmisión, Ofuscación y Códigos QR Duplicados</strong> radicada ante Fiscalía y Consejo de Estado.</li>
+    </ul>
+
+    <div style="margin-top: 24px;">
+      <a href="index.html" class="btn btn-sec">← Portal Principal</a>
+      <a href="fraude_electoral_colombia.html" class="btn btn-sec">🏛️ Parte 1 (Los Ángeles)</a>
+      <a href="fraude_electoral_colombia_parte2.html" class="btn btn-sec">🇨🇴 Parte 2 (Exterior, Delegados & Claveros)</a>
+      <a href="https://archive.org/details/colombia-e14-forensic-acervo-2026" target="_blank" class="btn">📦 Bóveda Inmutable (Archive.org)</a>
+    </div>
+  </div>
+</body>
+</html>
