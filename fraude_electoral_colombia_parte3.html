@@ -37,6 +37,18 @@
       En un proceso electoral íntegro, cada mesa de votación genera un código QR único vinculado irrepetiblemente a su identificación geográfica (departamento, municipio, zona, puesto, mesa) y a su acta física. El peritaje detectó <strong>clústeres secuenciales de mesas con códigos QR idénticos/duplicados</strong>, un comportamiento físicamente imposible bajo digitalización independiente en mesa, pero consistente con la <strong>clonación de arrays en bucle bloque a bloque</strong> dentro de la capa de software de transmisión.
     </p>
 
+
+    <h2>📊 Desglose Exacto Verificado (1.516 Registros — MAPEO_DETALLADO_MESA_A_MESA_QR_DUPLICADOS.csv)</h2>
+    <p>
+      Por rigor científico y transparencia judicial, distinguimos explícitamente entre las actas de <strong>Transmisión Nacional</strong> cuyo código QR arrojó error de formato y los <strong>291 clústeres de cadenas QR criptográficas reales repetidas</strong>:
+    </p>
+    <ul>
+      <li><strong>Transmisión Nacional (<code>NACIONAL_DELEGADOS_DUAL</code>):</strong> <strong>931 actas</strong> con etiqueta <code>FORMATO_INVALIDO</code> (código QR corrupto o ilegible en la capa de transmisión).</li>
+      <li><strong>Consulados del Exterior (<code>CONSULADOS_EXTERIOR</code>):</strong> <strong>566 actas</strong> con cadenas QR reales repetidas.</li>
+      <li><strong>Consulado de Los Ángeles — 1ra Vuelta (<code>LOS_ANGELES_1RA_VUELTA</code>):</strong> <strong>19 actas</strong> con cadenas QR reales repetidas.</li>
+      <li><strong>Total Clústeres de QR Reales Duplicados (excluyendo <code>FORMATO_INVALIDO</code>):</strong> <strong>291 clústeres</strong> que agrupan <strong>585 actas</strong> (incluyendo clústeres de hasta 4 mesas compartiendo exactamente la misma cadena Base64, ej. <code>CLUSTER_QR_0002</code> y <code>CLUSTER_QR_0003</code>).</li>
+    </ul>
+
     <h2>2. Capa de Transmisión & Ofuscación Técnica (AWS AppSync)</h2>
     <p>
       La auditoría de red y estructura documentó las consultas GraphQL (<code>TransmissionCodesByStand</code>) y el flujo de ofuscación/desofuscación empleado en la publicación de las actas de transmisión, evidenciando cómo la capa intermedia digital se desacopla del soporte físico de papel custodiado en las bolsas de Claveros.
