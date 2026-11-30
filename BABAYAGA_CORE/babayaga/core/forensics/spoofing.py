@@ -1,48 +1,77 @@
-import re
-import subprocess
 import os
+import subprocess
+import tempfile
+from collections import defaultdict
+
 
 class SpoofingDetector:
     @staticmethod
     def audit_qr_spoofing(pdf_path: str) -> dict:
         """
-        Audita el archivo PDF en busca de inyecciones sintéticas y suplantación de QR (QR Spoofing):
-        1. Compara las coordenadas declaradas del QR con la paleta de color del documento.
-        2. Detecta la presencia de múltiples bloques de imágenes QR inyectados en la capa /Contents.
-        3. Identifica si existe redundancia de firmas o superposiciones visuales inconsistentes.
+        Audita el archivo PDF por página usando herramientas empíricas (pdfimages + pdftoppm + zbarimg):
+        1. Inspecciona las imágenes reales por página (detectando capas /SMask o múltiples imágenes por página).
+        2. Decodifica los códigos QR página por página (evitando confundir QR de Pág. 1 y Pág. 2).
+        3. Marca anomalía únicamente si existen >1 QR distintos en la misma página o capas /SMask ocultas.
         """
         if not os.path.exists(pdf_path):
             return {"status": "error", "message": f"Archivo no encontrado: {pdf_path}"}
-            
+
         try:
-            with open(pdf_path, 'rb') as f:
-                content = f.read()
-                
-            # Buscar indicadores de inyecciones de imágenes en el stream binario
-            # Los objetos de tipo imagen sintética suelen tener flujos DecodeParms o máscaras de 1-bit (/ImageMask true)
-            image_masks = content.count(b'/ImageMask true')
-            image_streams = content.count(b'/Subtype /Image')
-            xref_tables = content.count(b'xref')
-            
-            # QR Spoofing Scar: Presencia de múltiples streams de imágenes con metadatos de máscara
-            # en un documento que debería ser un escaneo plano de una sola capa
-            has_qr_spoofing = (image_masks > 1) or (image_streams > 1 and xref_tables > 1)
-            
-            # Detección de operadores vectoriales inyectados para tapar información original
-            vector_overwrites = 0
-            for op in [b'/Do', b'/Paint', b'/ImageMask']:
-                vector_overwrites += content.count(op)
-                
-            status = "detected" if has_qr_spoofing else "clean"
-            
+            # 1. Inventario real de imágenes por página vía pdfimages -list
+            res_imgs = subprocess.run(
+                ["pdfimages", "-list", pdf_path],
+                capture_output=True, text=True, timeout=30
+            )
+            imgs_por_pagina = defaultdict(int)
+            smasks_encontradas = 0
+            for line in res_imgs.stdout.splitlines()[2:]:
+                parts = line.split()
+                if len(parts) >= 3 and parts[0].isdigit():
+                    page_num = int(parts[0])
+                    img_type = parts[2].lower()
+                    if img_type == "smask":
+                        smasks_encontradas += 1
+                    else:
+                        imgs_por_pagina[page_num] += 1
+
+            # 2. Lectura real de códigos QR página por página vía pdftoppm + zbarimg
+            qrs_por_pagina = {}
+            multi_qr_misma_pagina = False
+            with tempfile.TemporaryDirectory() as tmpdir:
+                prefix = os.path.join(tmpdir, "page")
+                subprocess.run(
+                    ["pdftoppm", "-png", "-r", "150", pdf_path, prefix],
+                    capture_output=True, text=True, timeout=60
+                )
+                for fn in sorted(os.listdir(tmpdir)):
+                    if not fn.endswith(".png"):
+                        continue
+                    res_qr = subprocess.run(
+                        ["zbarimg", "-q", os.path.join(tmpdir, fn)],
+                        capture_output=True, text=True, timeout=30
+                    )
+                    qrs = [
+                        line.split("QR-Code:", 1)[1].strip()
+                        for line in res_qr.stdout.splitlines()
+                        if line.startswith("QR-Code:")
+                    ]
+                    qrs_por_pagina[fn] = qrs
+                    if len(set(qrs)) > 1:
+                        multi_qr_misma_pagina = True
+
+            has_anomaly = multi_qr_misma_pagina or (smasks_encontradas > 0)
             return {
                 "status": "success",
                 "pdf": os.path.basename(pdf_path),
-                "qr_spoofing_detected": has_qr_spoofing,
-                "image_masks_found": image_masks,
-                "image_streams_found": image_streams,
-                "vector_overwrite_score": vector_overwrites,
-                "diagnosis": "MUESTRA CORRUPTA (QR Spoofing / Inyección detectada)" if has_qr_spoofing else "Estructura limpia"
+                "qr_spoofing_detected": has_anomaly,
+                "multi_qr_same_page": multi_qr_misma_pagina,
+                "smasks_found": smasks_encontradas,
+                "images_per_page": dict(imgs_por_pagina),
+                "qrs_per_page": qrs_por_pagina,
+                "diagnosis": (
+                    "ANOMALÍA ESTRUCTURAL DETECTADA (múltiples QR en misma página o capas /SMask)"
+                    if has_anomaly else "Estructura limpia (1 capa por página, sin QR duplicados en misma página)"
+                )
             }
         except Exception as e:
-            return {"status": "error", "message": f"Error en el análisis de QR Spoofing: {str(e)}"}
+            return {"status": "error", "message": f"Error en el análisis de QR/capas: {str(e)}"}

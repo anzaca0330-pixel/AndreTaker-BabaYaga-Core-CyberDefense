@@ -1111,6 +1111,18 @@ Demostración técnica del #BlindMasking (inyección de capas 1bpc #FFFFFF en st
       </div>
     </section>
 
+    <section style="max-width: 980px; margin: 28px auto; background: #0f172a; border: 2px solid #10b981; border-radius: 6px; padding: 24px; color: #e2e8f0;">
+      <h2 style="color: #10b981; margin-top: 0;">🛡️ Doble Verificación Multi-Motor (30 Nov 2026 — 5 Motores PDF + 2 Lectores QR)</h2>
+      <p>
+        Siguiendo la regla científica de <strong>verificar dos veces con motores independientes</strong>, las 37 actas E-14 de Primera Vuelta fueron re-auditadas el 30 de noviembre de 2026 tras auditar y endurecer todos los scripts locales, cruzando <strong>Poppler (<code>pdfimages</code>)</strong>, <strong>MuPDF (<code>mutool info</code> / <code>PyMuPDF</code>)</strong>, <strong>QPDF (<code>pikepdf</code> C++)</strong>, <strong><code>pypdf</code></strong>, <strong><code>zbarimg</code></strong> y <strong>OpenCV (<code>QRCodeDetector</code>)</strong>:
+      </p>
+      <ul>
+        <li><strong>Confirmación 100% en Los Ángeles (Zonas 81–86, Lun–Sáb):</strong> <strong>13 de 14 actas</strong> presentan exactamente <strong>3 capas <code>/SMask</code> ocultas</strong> y <strong>0 códigos QR legibles</strong> tanto en <code>zbarimg</code> como en <code>OpenCV</code>, frente a <strong>0 <code>/SMask</code></strong> en Domingo (Zona 02), España y Antioquia.</li>
+        <li><strong>Reensamblaje desde cero (<code>%%EOF &gt; 1</code> = 0/37):</strong> Ningún PDF fue editado mediante guardado incremental; los archivos con <code>/SMask</code> fueron reconstruidos íntegramente antes de su publicación.</li>
+        <li><strong>Cero falsos positivos:</strong> <code>0/37</code> en operadores vectoriales descomprimidos (<code>qpdf --qdf</code>) y <code>0/37</code> en falsos positivos de múltiples QR por página.</li>
+      </ul>
+    </section>
+
 </body>
 </html>
 

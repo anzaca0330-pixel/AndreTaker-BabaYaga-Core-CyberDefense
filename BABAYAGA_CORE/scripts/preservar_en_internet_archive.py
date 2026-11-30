@@ -45,8 +45,8 @@ for target_url in urls_to_preserve:
                 print(f"✅ Preservado vía API en Archive.org: {target_url}")
                 results.append(f"✅ {target_url} -> Preservado en Wayback Machine")
         except Exception as ex:
-            print(f"⚠️ Solicitud de preservación enviada (HTTP Queued): {target_url}")
-            results.append(f"📡 {target_url} -> Solicitud en cola de Wayback Machine")
+            print(f"❌ Error al preservar en Archive.org ({ex}): {target_url}")
+            results.append(f"❌ {target_url} -> Error: {ex}")
     time.sleep(2)
 
 print("\n🎉 PRESERVACIÓN EN INTERNET ARCHIVE FINALIZADA.")

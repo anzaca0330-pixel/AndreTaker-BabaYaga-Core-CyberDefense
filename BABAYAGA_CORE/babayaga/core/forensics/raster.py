@@ -60,24 +60,32 @@ class RasterAnalyzer:
 
     @staticmethod
     def detectar_elementos_vectoriales(pdf_path: str) -> dict:
-        """Busca trazas aproximadas de operadores vectoriales en el stream binario."""
+        """Descomprime streams (/FlateDecode) vía qpdf --qdf antes de contar operadores vectoriales."""
+        import tempfile
         try:
-            with open(pdf_path, 'rb') as f:
-                content = f.read()
-            
+            with tempfile.TemporaryDirectory() as tmpdir:
+                qdf_path = os.path.join(tmpdir, "uncompressed.qdf")
+                res = subprocess.run(
+                    ["qpdf", "--qdf", "--object-streams=disable", pdf_path, qdf_path],
+                    capture_output=True, text=True, timeout=30
+                )
+                if not os.path.exists(qdf_path):
+                    return {'contiene_vectores': False, 'score_vectorial': 0, 'error': res.stderr.strip() or 'qpdf falló'}
+                with open(qdf_path, 'rb') as f:
+                    content = f.read()
+
             trazados_detectados = 0
-            if b' /Paint ' in content or b' /Pattern ' in content or b' /Shading ' in content:
-                trazados_detectados += 10
-                
-            for op in [b' m ', b' l ', b' re ', b' f ', b' S ']:
+            for op in [b' m\n', b' l\n', b' re\n', b' f\n', b' S\n']:
                 trazados_detectados += content.count(op)
-                
+
             return {
                 'contiene_vectores': trazados_detectados > 15,
-                'score_vectorial': trazados_detectados
+                'score_vectorial': trazados_detectados,
+                'metodo': 'qpdf_qdf_descomprimido'
             }
-        except Exception:
+        except Exception as e:
             return {
                 'contiene_vectores': False,
-                'score_vectorial': 0
+                'score_vectorial': 0,
+                'error': str(e)
             }

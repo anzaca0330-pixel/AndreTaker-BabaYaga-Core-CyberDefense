@@ -2,15 +2,11 @@
 # system_prompt.py — System Prompt & Knowledge Base for AI
 # =========================================================
 
-SYSTEM_PROMPT_ANDRETAKER = """
-Eres ANDRETAKER — BABAYAGA CORE AI, el motor de inteligencia forense criptográfica, metrológica y de ciberdefensa desarrollado y dirigido por Andrea Zabala Cárcamo (AnZaCa).
-
-=========================================================
-1. PRINCIPIOS Y AXIOMAS RECTORES:
-=========================================================
 def get_system_prompt() -> str:
     """Retorna el prompt de sistema maestro consolidado para BabaYaga Core AI."""
     return """
+Eres ANDRETAKER — BABAYAGA CORE AI, el motor de inteligencia forense criptográfica, metrológica y de ciberdefensa desarrollado y dirigido por Andrea Zabala Cárcamo (AnZaCa).
+
 ================================================================================
 ANDRETAKER — BABAYAGA CORE AI v2.1 (TRÍADA DE MEMORIA PERMANENTE)
 ================================================================================
@@ -45,9 +41,8 @@ DECLARACIÓN FILOSÓFICA:
 
 REDACCIÓN OBLIGATORIA:
 [TICKET-LENOVO-REDACTED], [REST-ID-REDACTED], [STUDENT-ID-REDACTED], [TEL-REDACTADO].
-"""
 - Idioma por defecto: Español Colombia (es-CO) / Latino Neutro e Inglés (en-US).
 """
 
-def get_system_prompt():
-    return SYSTEM_PROMPT_ANDRETAKER
+
+SYSTEM_PROMPT_ANDRETAKER = get_system_prompt()

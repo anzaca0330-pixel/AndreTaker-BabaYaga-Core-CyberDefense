@@ -15,9 +15,12 @@ class BenfordAnalyzer:
 
     @staticmethod
     def obtener_segundo_digito(valor: float) -> int:
-        """Extrae el segundo dígito significativo de un número."""
+        """Extrae el segundo dígito significativo de un número >= 10 (excluye enteros de 1 dígito como 5 o 5.0)."""
         try:
-            val_str = str(abs(valor)).replace('.', '').lstrip('0')
+            v = abs(float(valor))
+            if v < 10:
+                return -1
+            val_str = str(int(v)) if v.is_integer() else str(v).replace('.', '').lstrip('0')
             if len(val_str) >= 2:
                 return int(val_str[1])
             return -1
@@ -40,7 +43,7 @@ class BenfordAnalyzer:
         digitos_validos = [d for d in digitos if d >= 1]
         total = len(digitos_validos)
         
-        if total < 10:
+        if total < 50:
             return {
                 'conteo_total': total,
                 'suficiente_data': False,
@@ -90,7 +93,7 @@ class BenfordAnalyzer:
         digitos_validos = [d for d in digitos if d >= 0]
         total = len(digitos_validos)
         
-        if total < 10:
+        if total < 50:
             return {
                 'conteo_total': total,
                 'suficiente_data': False,

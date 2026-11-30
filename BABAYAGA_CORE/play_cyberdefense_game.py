@@ -6,7 +6,6 @@ Protagonizado por Arthurios (11 años), Chris Báez, Tobías el perro, Tycho y B
 
 import os
 import sys
-import webview if 'webview' in sys.modules else None
 import webbrowser
 
 def launch_game():
