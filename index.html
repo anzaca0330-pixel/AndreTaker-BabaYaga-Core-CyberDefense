@@ -655,7 +655,7 @@
             <div style="flex: 1; min-width: 280px;">
               <h3 style="margin: 0 0 6px 0; color: #38bdf8; font-size: 1.15rem;">Investigación Metrológica & Peritaje Documental E-14</h3>
               <p style="margin: 0 0 10px 0; font-size: 0.88rem; line-height: 1.5; color: #cbd5e1;">
-                Preservación inmutable de más de 147.000 actas salvadas por 75.000 Testigos Digitales. Decompilación de flujo binario <code>/FlateDecode</code>, detección de <em>Blind Masking (1bpc)</em>, deltas XREF y desviaciones Benford (2BL).
+                Preservación inmutable de más de 147.000 actas salvadas por 75.000 Testigos Digitales. Decompilación de flujo binario <code>/FlateDecode</code>, detección de <em>Blind Masking (1bpc)</em>, deltas XREF y contrastes de Mebane (2BL).
               </p>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <a href="fraude_electoral_colombia.html" class="card-btn primary bevel-outset" style="text-decoration: none; padding: 4px 12px; font-weight: bold; background: #0284c7; color: #fff;">
@@ -726,7 +726,7 @@
                 <h2 class="card-name">Forensic Suite & BaBaYaga Core</h2>
                 <div class="card-domain-tag">Análisis Binario ISO 32000-1 & Metrología</div>
                 <p class="card-desc">
-                  Suite de análisis documental de bajo nivel. Decompilación de tablas XREF, contrastes de Benford (2BL), aislamiento de máscaras opacas (1bpc) y terminal pericial sellada bajo SHA-256.
+                  Suite de análisis documental de bajo nivel. Decompilación de tablas XREF, contrastes de Mebane (2BL), aislamiento de máscaras opacas (1bpc) y terminal pericial sellada bajo SHA-256.
                 </p>
                 <div style="background: #e2e8f0; border: 1px inset #cbd5e1; padding: 8px; margin: 8px 0; font-size: 0.8rem; color: #1e293b;">
                   <strong>Componentes integrados:</strong>
@@ -1190,7 +1190,7 @@
 
         <h3>🪓 ¿Qué hace nuestro Core y por qué se llama BaBaYaga Core?</h3>
         <p>
-          <strong>¿Qué hace el Core?</strong> BaBaYaga Core es nuestro bisturí de análisis binario local. Trabaja directamente sobre los flujos comprimidos <code>/FlateDecode</code> de los archivos PDF según el estándar ISO 32000-1 sin depender de motores gráficos vulnerables ni APIs externas. Detecta deltas fantasma en la tabla <code>xref</code>, aísla máscaras opacas inyectadas (<em>Blind Masking</em> en 1-bit por canal <code>1bpc</code>) y ejecuta contrastes masivos de la Ley de Benford del Segundo Dígito (2BL) sobre cientos de miles de registros en segundos.
+          <strong>¿Qué hace el Core?</strong> BaBaYaga Core es nuestro bisturí de análisis binario local. Trabaja directamente sobre los flujos comprimidos <code>/FlateDecode</code> de los archivos PDF según el estándar ISO 32000-1 sin depender de motores gráficos vulnerables ni APIs externas. Detecta deltas fantasma en la tabla <code>xref</code>, aísla máscaras opacas inyectadas (<em>Blind Masking</em> en 1-bit por canal <code>1bpc</code>) y ejecuta contrastes masivos del método de Mebane (2BL) sobre cientos de miles de registros en segundos.
         </p>
         <p>
           <strong>¿Por qué se llama BaBaYaga Core?</strong>
@@ -1348,7 +1348,7 @@
         suiteTitle: "Forensic Suite v2.1 (Web + IA)",
         suiteDesc: "Aplicación web interactiva completa: Inspector XREF, Ley de Mebane (2BL), ELA / 1bpc, Oráculo IA de 3 audiencias y terminal pericial en vivo.",
         e14Title: "Investigación Elecciones Colombia 2026",
-        e14Desc: "Investigación metrológica sobre la alteración estructural de actas electorales en Colombia, 2BL Benford, Blind Masking y solicitud abierta de los E-10.",
+        e14Desc: "Investigación metrológica sobre la alteración estructural de actas electorales en Colombia, Mebane (2BL), Blind Masking y solicitud abierta de los E-10.",
         babaTitle: "BaBaYaga Core (Motor Binario)",
         babaDesc: "Especificación técnica de nuestro bisturí forense local: descompilación binaria ISO 32000-1, optimización masiva de cómputo y principio fail-closed.",
         secTitle: "Ciberdefensa Perimetral",
@@ -1434,9 +1434,9 @@
         closeBtn: "Close Window",
 
         suiteTitle: "Forensic Suite v2.1 (Web + AI)",
-        suiteDesc: "Complete interactive web application: XREF Inspector, Second-Digit Benford's Law (2BL), ELA / 1bpc, Tri-Audience AI Oracle, and live CLI terminal.",
+        suiteDesc: "Complete interactive web application: XREF Inspector, Mebane's Second-Digit Test (2BL), ELA / 1bpc, Tri-Audience AI Oracle, and live CLI terminal.",
         e14Title: "Colombia Elections Investigation 2026",
-        e14Desc: "Metrological investigation on electoral tally manipulation (Colombia 2026), 2BL Benford, 1bpc Blind Masking, and official E-10 petition.",
+        e14Desc: "Metrological investigation on electoral tally manipulation (Colombia 2026), Mebane (2BL), 1bpc Blind Masking, and official E-10 petition.",
         babaTitle: "BaBaYaga Core (Binary Engine)",
         babaDesc: "Technical specification of our local forensic scalpel: ISO 32000-1 binary decompilation, massive compute optimization, and fail-closed architecture.",
         secTitle: "Perimeter CyberDefense",
@@ -1451,7 +1451,7 @@
         mod1FeatTitle: "⚙️ Suite Capabilities & Modules:",
         mod1Bullets: `
           <li><strong>XREF Inspector:</strong> Visual decompilation of the object cross-reference table and ghost delta (+2) detection.</li>
-          <li><strong>Benford's Law (2BL):</strong> Second-Digit statistical engine for large-scale numerical distributions.</li>
+          <li><strong>Mebane's 2BL Test:</strong> Second-Digit statistical engine for large-scale numerical distributions.</li>
           <li><strong>ELA / 1bpc Filter:</strong> Channel-level 1-bit mask isolation and residual noise extraction.</li>
           <li><strong>Tri-Audience AI Oracle:</strong> Verdict generator tailored for Citizens, Legal Experts, and Technical Auditors (powered by Gemini API).</li>
           <li><strong>Live Forensic CLI:</strong> Interactive command console with evidence export sealed under SHA-256 hashes.</li>
@@ -1465,7 +1465,7 @@
         mod2Bullets: `
           <li><strong>Immutable Traceability:</strong> >677 GB of raw tallies sealed under 777,869 SHA-256 hashes and saved by 75,000 Digital Witnesses.</li>
           <li><strong>1bpc Blind Masking:</strong> Injection of 1-bit opaque graphic patches overwriting true vote totals prior to transmission.</li>
-          <li><strong>2BL Benford's Law:</strong> Anomalous statistical deviation (p < 10⁻¹⁰) in data transmission curves.</li>
+          <li><strong>Mebane's 2BL Test:</strong> Anomalous statistical deviation (p < 10⁻¹⁰) in data transmission curves.</li>
           <li><strong>Institutional Seal & IACHR:</strong> Documented with CERN Zenodo DOI (10.5281/zenodo.23188146) and filed before the IACHR (IACHR-0000113728).</li>
         `,
 
@@ -1524,7 +1524,7 @@
         suiteTitle: "Forensic Suite v2.1 (Web + IA)",
         suiteDesc: "Application web interactive complète : Inspecteur XREF, Loi de Mebane (2BL), ELA / 1bpc, Oracle IA tri-public et terminal d'expertise en direct.",
         e14Title: "Enquête Élections Colombie 2026",
-        e14Desc: "Investigation métrologique sur l'altération des procès-verbaux (Colombie 2026), 2BL Benford, Blind Masking (1bpc) et demande officielle des E-10.",
+        e14Desc: "Investigation métrologique sur l'altération des procès-verbaux (Colombie 2026), Mebane (2BL), Blind Masking (1bpc) et demande officielle des E-10.",
         babaTitle: "BaBaYaga Core (Moteur Binaire)",
         babaDesc: "Spécification technique de notre scalpel forensique local : décompilation binaire ISO 32000-1, calcul intensif et architecture sans compromis.",
         secTitle: "Cyberdéfense Périmétrique",
@@ -1553,7 +1553,7 @@
         mod2Bullets: `
           <li><strong>Traçabilité Immuable :</strong> >677 Go d'actes originaux scellés sous 777 869 hachages SHA-256 et sauvegardés par 75 000 Témoins Numériques.</li>
           <li><strong>Blind Masking (1bpc) :</strong> Injection de masques graphiques opacifiants 1-bit modifiant les totaux réels avant transmission.</li>
-          <li><strong>Loi de Benford 2BL :</strong> Déviation statistique anormale (p < 10⁻¹⁰) dans les courbes de transmission.</li>
+          <li><strong>Méthode de Mebane (2BL) :</strong> Déviation statistique anormale (p < 10⁻¹⁰) dans les courbes de transmission.</li>
           <li><strong>Sceau Institutionnel & CIDH :</strong> Documenté avec le DOI CERN Zenodo (10.5281/zenodo.23188146) et déposé auprès de la CIDH (IACHR-0000113728).</li>
         `,
 
