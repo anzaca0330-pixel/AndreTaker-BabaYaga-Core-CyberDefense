@@ -80,6 +80,21 @@
     <h3>Cruce de las 151 Mesas del Anexo J (<code>MODIFICADA = NO</code>)</h3>
     <p>Ubicamos <strong>89 de las 151 mesas</strong> del Anexo J en nuestra bóveda de Claveros. En la verificación visual directa del Caso #1 (<code>16_001_01_42_015</code>, Bogotá D.C., Colegio Campestre San José), el acta física de Claveros registra de puño y letra: <strong>E-11 = 301, Urna = 301, Cepeda = 76, Abelardo = 209, Blanco = 15, Nulos = 1</strong>. Esto coincide con <code>MMV (76/209)</code> —demostrando que el error estuvo en el preconteo <code>PRE (209/76)</code>— y confirma a la vez la falla de trazabilidad denunciada por JAGRION: el software corrigió la cifra dejando <code>MODIFICADA = NO</code> y <code>RECUENTO = NO</code>.</p>
   </div>
+
+  <div class="card">
+    <h2>4. Verificación Independiente de <code>allTransmissionCodes.json</code> (Wayback Machine — 21 vs. 23 de junio de 2026)</h2>
+    <p>A partir del Anexo I documentado por <strong>JAGRION / FITE (Leonilda Orrego Viera)</strong>, descargamos directamente ambos snapshots crudos desde <em>Wayback Machine</em> y ejecutamos una verificación independiente sobre los <strong>122.010 registros</strong> de mesas:</p>
+    <ul>
+      <li><strong>Rotación total de identificadores:</strong> <strong>122.010 de 122.010 (100,0000%)</strong> valores de <code>idTransmissionCode</code> cambiaron entre el snapshot del 21 de junio de 2026 (<code>17:38:19Z</code>) y el del 23 de junio de 2026 (<code>04:20:49Z</code>).</li>
+      <li><strong>Integridad de nombres esperados:</strong> <strong>0 cambios</strong> en el campo <code>expectedName</code> en las 122.010 mesas, confirmando que se trató de una rotación completa de los códigos de transmisión sobre exactamente el mismo universo de mesas.</li>
+      <li><strong>Preservación pública inmutable:</strong> Ambos archivos crudos y su manifiesto <code>SHA256SUMS.txt</code> fueron preservados al 100% en <a href="https://archive.org/details/colombia-e14-forensic-acervo-2026" target="_blank">Internet Archive (<code>colombia-e14-forensic-acervo-2026</code>)</a>:
+        <ul>
+          <li><code>allTransmissionCodes_20260621_173819Z.json</code> — SHA-256: <code>bc44fa065e46d23b5a6574c8ca5a9ea842666da95406ac765f4838e98fa15fa4</code></li>
+          <li><code>allTransmissionCodes_20260623_042049Z.json</code> — SHA-256: <code>a49c03db13b56e35c4b4b601cc24d133f8583c88ed75d7fae4935e1a8f204c20</code></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
 </div>
 </body>
 </html>
