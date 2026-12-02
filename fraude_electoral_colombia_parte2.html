@@ -132,8 +132,21 @@
 
     <h2>2. Replicabilidad Estadística: Ley de Mebane (2BL)</h2>
     <p>
-      El protocolo reproducible de la <strong>Ley de Mebane 2BL</strong> (segundo dígito de Benford) sobre las curvas de transmisión de Segunda Vuelta confirmó desviaciones estadísticamente anómalas (<strong>p &lt; 10⁻¹⁰</strong>).
+      El protocolo reproducible de la <strong>Ley de Mebane 2BL</strong> sobre las curvas de transmisión de Segunda Vuelta confirmó desviaciones estadísticamente anómalas (<strong>p &lt; 10⁻¹⁰</strong>).
     </p>
+
+    <h2>2.1. Auditoría Longitudinal de Delegados (21 jun vs. 11 jul) &amp; Nota Diferencial: <code>expectedName</code> ≠ SHA-256 Real</h2>
+    <p>
+      El cruce criptográfico directo de <strong>15.801 actas de Delegados de Antioquia</strong> descargadas el <strong>11 de julio de 2026</strong> contra nuestra captura del <strong>21 de junio de 2026</strong> (<code>ACERVO_DELEGADOS_121K.zip</code>) demostró que <strong>663 actas fueron reemplazadas silenciosamente en el servidor bajo exactamente el mismo <code>expectedName</code></strong>: <strong>372</strong> que ya eran escaneos completos 1-bit el 21 de junio (incluyendo <strong>3</strong> con sustitución exclusiva de Página 1 de votos y <strong>4</strong> solo de Página 2), <strong>230</strong> que tenían <code>"PÁGINA NO DIGITALIZADA"</code>, <strong>36</strong> re-empaquetados puros de <code>/ID</code> (60 bytes) y <strong>25</strong> fotografías 8 bpc.
+    </p>
+    <div style="margin: 14px 0; padding: 12px 16px; background: #0f172a; border-left: 4px solid #38bdf8; border-radius: 4px;">
+      <strong>Nota Técnica Diferencial — <code>expectedName</code> NO es el Hash SHA-256 del PDF:</strong><br>
+      Aunque el campo <code>expectedName</code> de <code>allTransmissionCodes.json</code> tiene el aspecto de una cadena hexadecimal de 64 caracteres seguida de <code>.pdf</code>, nuestra verificación nacional sobre <strong>121.959 actas reales</strong> arrojó <strong>0 coincidencias (0 / 121.959)</strong> entre <code>expectedName</code> y el SHA-256 real del archivo PDF. <code>expectedName</code> es únicamente un identificador interno de ruta/URL —y prueba definitiva de ello es que el servidor reemplazó <strong>663 PDFs en Antioquia</strong> manteniendo exactamente el mismo <code>expectedName</code>, mutación que solo se detecta calculando el <strong>SHA-256 real</strong> sobre los bytes del archivo.
+    </div>
+    <div style="text-align: center; margin: 14px 0;">
+      <p style="font-size: 0.9rem; color: #cbd5e1;"><strong>Mapa visual de diferencia — Mesa <code>01_100_99_07_001</code> (Página 1 sustituida: 779.131 píxeles / 7,935% en rojo; Página 2 idéntica bit a bit):</strong></p>
+      <img src="assets/DIFF_VISUAL_ROJO_01_100_99_07_001_PAG1.png" alt="Mapa visual de diferencia en rojo — Mesa 01_100_99_07_001 Página 1 (21 jun vs 11 jul)" style="max-width: 100%; max-height: 680px; border: 2px solid #dc2626; border-radius: 4px;">
+    </div>
 
     <h2>3. Actuaciones Judiciales Activas</h2>
     <ul>
