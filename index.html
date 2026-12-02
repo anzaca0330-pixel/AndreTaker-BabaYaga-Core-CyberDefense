@@ -1614,44 +1614,45 @@
         }
       });
 
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+
       // Menu Superior & Taskbar
-      const tagEl = document.getElementById('currentLangTag');
-      if (tagEl) tagEl.textContent = data.tag;
-      document.getElementById('menuAbout').textContent = data.menuAbout;
-      document.getElementById('menuExplorer').textContent = data.menuExplorer;
-      document.getElementById('menuLang').textContent = data.menuLang;
-      document.getElementById('menuHelp').textContent = data.menuHelp;
-      document.getElementById('startBtnLabel').textContent = data.startBtn;
-      document.getElementById('taskbarAboutLabel').textContent = data.taskbarAbout;
+      setTxt('currentLangTag', data.tag);
+      setTxt('menuAbout', data.menuAbout);
+      setTxt('menuExplorer', data.menuExplorer);
+      setTxt('menuLang', data.menuLang);
+      setTxt('menuHelp', data.menuHelp);
+      setTxt('startBtnLabel', data.startBtn);
+      setTxt('taskbarAboutLabel', data.taskbarAbout);
 
       // Telemetría & Hero
-      document.getElementById('telemetryVaultLabel').textContent = data.telemetryVault;
-      document.getElementById('telemetryHashesLabel').textContent = data.telemetryHashes;
-      document.getElementById('telemetryWitnessesLabel').textContent = data.telemetryWitnesses;
-      document.getElementById('telemetryDoiLabel').textContent = data.telemetryDoi;
-      document.getElementById('heroTitle').textContent = data.heroTitle;
-      document.getElementById('heroDesc').textContent = data.heroDesc;
+      setTxt('telemetryVaultLabel', data.telemetryVault);
+      setTxt('telemetryHashesLabel', data.telemetryHashes);
+      setTxt('telemetryWitnessesLabel', data.telemetryWitnesses);
+      setTxt('telemetryDoiLabel', data.telemetryDoi);
+      setTxt('heroTitle', data.heroTitle);
+      setTxt('heroDesc', data.heroDesc);
 
       // Tarjetas de Módulos
-      document.getElementById('cardSuiteTitle').textContent = data.suiteTitle;
-      document.getElementById('cardSuiteDesc').textContent = data.suiteDesc;
-      document.getElementById('cardSuiteInfoBtn').textContent = data.cardInfoBtn;
+      setTxt('cardSuiteTitle', data.suiteTitle);
+      setTxt('cardSuiteDesc', data.suiteDesc);
+      setTxt('cardSuiteInfoBtn', data.cardInfoBtn);
 
-      document.getElementById('cardE14Title').textContent = data.e14Title;
-      document.getElementById('cardE14Desc').textContent = data.e14Desc;
-      document.getElementById('cardE14InfoBtn').textContent = data.cardInfoBtn;
+      setTxt('cardE14Title', data.e14Title);
+      setTxt('cardE14Desc', data.e14Desc);
+      setTxt('cardE14InfoBtn', data.cardInfoBtn);
 
-      document.getElementById('cardBabaTitle').textContent = data.babaTitle;
-      document.getElementById('cardBabaDesc').textContent = data.babaDesc;
-      document.getElementById('cardBabaInfoBtn').textContent = data.cardInfoBtn;
+      setTxt('cardBabaTitle', data.babaTitle);
+      setTxt('cardBabaDesc', data.babaDesc);
+      setTxt('cardBabaInfoBtn', data.cardInfoBtn);
 
-      document.getElementById('cardSecTitle').textContent = data.secTitle;
-      document.getElementById('cardSecDesc').textContent = data.secDesc;
-      document.getElementById('cardSecInfoBtn').textContent = data.cardInfoBtn;
+      setTxt('cardSecTitle', data.secTitle);
+      setTxt('cardSecDesc', data.secDesc);
+      setTxt('cardSecInfoBtn', data.cardInfoBtn);
 
-      document.getElementById('cardEduTitle').textContent = data.eduTitle;
-      document.getElementById('cardEduDesc').textContent = data.eduDesc;
-      document.getElementById('cardEduInfoBtn').textContent = data.cardInfoBtn;
+      setTxt('cardEduTitle', data.eduTitle);
+      setTxt('cardEduDesc', data.eduDesc);
+      setTxt('cardEduInfoBtn', data.cardInfoBtn);
 
       // Modales de Módulos (Ventanas Nodales)
       if (document.getElementById('mod1TitleBar')) document.getElementById('mod1TitleBar').textContent = data.mod1TitleBar;
