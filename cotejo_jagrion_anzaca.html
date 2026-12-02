@@ -95,6 +95,22 @@
       </li>
     </ul>
   </div>
+
+  <div class="card">
+    <h2>5. Evidencia Criptográfica de Reemplazo Silencioso en Vivo — Antioquia (21 de junio vs. 11 de julio de 2026)</h2>
+    <p>Al cruzar las <strong>15.801 actas de Delegados de Antioquia</strong> descargadas el <strong>11 de julio de 2026</strong> (nombradas con el <code>expectedName</code> oficial) contra las actas capturadas el <strong>21 de junio de 2026</strong> en <code>ACERVO_DELEGADOS_121K.zip</code>, se comprobó que <strong>663 actas cambiaron su SHA-256 en el servidor bajo exactamente el mismo <code>expectedName</code></strong>, sin registro público de versionamiento:</p>
+    <ul>
+      <li><strong>372 mesas (56,1%):</strong> Ya eran escaneos completos 1-bit el 21 de junio y fueron re-digitalizadas y sustituidas (incluyendo <strong>3 mesas</strong> donde cambió únicamente la Página 1 de votos con Página 2 idéntica bit a bit, y <strong>4 mesas</strong> donde cambió únicamente la Página 2 de firmas).</li>
+      <li><strong>230 mesas (34,7%):</strong> Presentaban la plantilla sintética <code>"PÁGINA NO DIGITALIZADA"</code> el 21 de junio (190 con fotografía 8 bpc + PND y 40 en 1-bit + PND, incluyendo <strong>10 de las 11 actas críticas de Medellín del Anexo E</strong>).</li>
+      <li><strong>36 mesas (5,4%):</strong> Re-empaquetado puro del servidor (mismo tamaño exacto en bytes; solo cambió el campo <code>/ID</code> de 60 bytes en <code>/XRef</code>).</li>
+      <li><strong>25 mesas (3,8%):</strong> Fotografías 8 bpc del 21 de junio reemplazadas por versión 1-bit.</li>
+    </ul>
+    <h3>Mapa Visual de Diferencia — Mesa <code>01_100_99_07_001</code> (Solo Página 1 sustituida; Página 2 idéntica bit a bit)</h3>
+    <p>En la mesa <code>01_100_99_07_001</code>, la Página 2 (firmas) permaneció 100% idéntica bit a bit entre el 21 de junio y el 11 de julio, mientras que la Página 1 (votos, <code>868×2605</code>) presentó <strong>779.131 píxeles distintos (7,935%)</strong> destacados en rojo:</p>
+    <div style="text-align: center; margin-top: 12px;">
+      <img src="assets/DIFF_VISUAL_ROJO_01_100_99_07_001_PAG1.png" alt="Mapa visual de diferencia en rojo — Mesa 01_100_99_07_001 Página 1 (21 jun vs 11 jul)" style="max-width: 100%; max-height: 700px; border: 2px solid #dc2626; border-radius: 4px;">
+    </div>
+  </div>
 </div>
 </body>
 </html>
