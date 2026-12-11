@@ -1128,7 +1128,7 @@
           </div>
 
           <div style="background: #e0f2fe; border: 1px solid #38bdf8; padding: 8px 10px; font-size: 0.78rem; color: #0369a1;">
-            🔒 <strong>Protocolo de Transmisión:</strong> Al enviar, se redactará el mensaje en su gestor de correo predeterminado dirigido a <strong>contacto@andretaker.org</strong>.
+            🔒 <strong>Protocolo de Transmisión:</strong> El mensaje se enviará directamente desde este portal hacia <strong>contacto@andretaker.org</strong> sin salir de la página.
           </div>
 
           <div class="modal-actions-bar" style="margin-top: 5px;">
@@ -1272,20 +1272,46 @@
       const name = document.getElementById('contactName').value;
       const email = document.getElementById('contactEmail').value;
       const subject = document.getElementById('contactSubject').value;
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const subject = document.getElementById('contactSubject').value;
       const message = document.getElementById('contactMessage').value;
+      const submitBtn = event.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.innerHTML : '';
 
-      const mailtoSubject = encodeURIComponent('[AndreTaker Contacto] ' + subject);
-      const mailtoBody = encodeURIComponent(
-        'Nombre / Entidad: ' + name + '\n' +
-        'Correo de Respuesta: ' + email + '\n' +
-        'Asunto: ' + subject + '\n\n' +
-        'Mensaje:\n' + message + '\n\n' +
-        '---\nEnviado desde el portal oficial https://www.andretaker.org'
-      );
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '⏳ Enviando...';
+      }
 
-      window.location.href = 'mailto:contacto@andretaker.org?subject=' + mailtoSubject + '&body=' + mailtoBody;
-      alert('Se abrirá su cliente de correo para completar el envío directo a contacto@andretaker.org.');
-      closeContactModal();
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/contacto@andretaker.org', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            _subject: '[AndreTaker Contacto] ' + subject,
+            message: message
+          })
+        });
+        if (res.ok) {
+          alert('✅ Mensaje enviado directamente a contacto@andretaker.org. Gracias por contactarnos.');
+          event.target.reset();
+          closeContactModal();
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (err) {
+        alert('⚠️ No se pudo enviar en línea en este momento. Puedes escribir directamente a contacto@andretaker.org.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }
     }
 
     function openAboutModal() {
