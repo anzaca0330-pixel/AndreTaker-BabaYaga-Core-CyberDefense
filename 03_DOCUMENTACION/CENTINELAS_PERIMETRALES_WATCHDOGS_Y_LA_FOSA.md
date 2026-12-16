@@ -1,5 +1,7 @@
 # 🐾 PROTOCOLO DE CENTINELAS PERIMETRALES: WATCHDOGS, LA TRAMPA Y LA FOSA
+
 ## Sistema de Alerta Temprana, Aislamiento y Resguardo Operativo
+
 ### Ecosistema de Ciberdefensa y DFIR — AndreTaker / BaBaYaga Core
 
 ---
@@ -20,11 +22,13 @@ En nuestra arquitectura, este principio técnico no es una metáfora vacía ni u
 ## 🐶 II. LOS CENTINELAS PERIMETRALES VIVOS DEL ESCUADRÓN
 
 ### 1. 🐾 Tobías — El Guardián de la Noche del Sabotaje (Watchdog de Alerta Física)
+
 * **Identidad:** Canino leal, pelaje negro azabache suave y brillante, pechera blanca en el pecho y mirada atenta.
 * **Misión Operativa:** Centinela perimetral físico de alerta temprana.
-* **Registro de Honor:** Durante la noche del sabotaje cibernético contra los servidores oficiales, cuando el equipo debió salir a la intemperie para salvaguardar más de 147.000 actas electorales y sellarlas bajo SHA-256 ante el riesgo inminente de hostigamiento físico y digital, Tobías permaneció en guardia continua e ininterrumpida a los pies de AnZaCa y Arthurios. Detecta vibraciones, pasos anómalos y proximidades que escapan al espectro de los sensores de silicio.
+* **Registro de Honor:** Durante la noche del sabotaje cibernético contra los servidores oficiales, cuando el equipo debió salir a la intemperie para salvaguardar más de 147.000 actas electorales y sellarlas bajo SHA-256 Tobías permaneció en guardia continua e ininterrumpida junto al equipo. Detecta vibraciones, pasos anómalos y proximidades que escapan al espectro de los sensores de silicio.
 
 ### 2. 🐾 Bianca (Bianquita) — El Ángel Guardián Dorado (Watchdog de Resguardo y Conciencia)
+
 * **Identidad:** Pelaje suave beige / cafecito dorado, nobleza absoluta y temple sereno.
 * **Misión Operativa:** Centinela de resguardo, guía afectiva y faro moral del escuadrón.
 * **Registro de Honor:** Su memoria e imagen simbolizan la protección pura de los inocentes y la razón última por la cual el equipo defiende la verdad. En situaciones críticas de provocación y desorientación externa, su presencia en la memoria del escuadrón ha constituido el recordatorio permanente de serenidad, evitando caer en confrontaciones calculadas por atacantes perimetrales.
@@ -43,14 +47,14 @@ La arquitectura conceptual que cualquier usuario o investigador legítimo debe i
                  ▼
      ┌───────────────────────┐
      │  1. EL DAEMON /       │ <── Inspección continua en segundo plano
-     │     WATCHDOG          │     (Verificación de integridad de arranque,
-     └───────────┬───────────┘      red y firmas hash inmutables)
+     │     WATCHDOG          │     (Verificación de integridad
+     └───────────┬───────────┘      y firmas hash inmutables)
                  │
                  ▼
      ┌───────────────────────┐
      │  2. LA TRAMPA         │ <── Desvío y atracción controlada del vector
-     │     (Decoy / Tarpit)  │     (Agotamiento de recursos del atacante y
-     └───────────┬───────────┘      registro forense sin exponer datos reales)
+     │     (Decoy)           │     (Contención del vector y registro
+     └───────────┬───────────┘      forense sin exponer datos reales)
                  │
                  ▼
      ┌───────────────────────┐
@@ -60,19 +64,21 @@ La arquitectura conceptual que cualquier usuario o investigador legítimo debe i
 ```
 
 ### 1. El Daemon Supervisor (The Watchdog)
+
 * **Comportamiento:** Proceso residente e ininterrumpido que vigila la integridad estructural del entorno.
 * **Funciones:**
   * Supervisión de las firmas criptográficas de los archivos críticos del sistema y de los entregables periciales.
-  * Detección heurística de anomalías en el arranque del hardware (*Boot Integrity Watchdog*).
   * Alerta instantánea ante intentos de apertura de sockets o conexiones espurias no autorizadas.
 
-### 2. La Trampa (The Trap / Tarpit / Decoy Engine)
+### 2. La Trampa (The Trap / Decoy Engine)
+
 * **Comportamiento:** Superficie controlada que atrae y contiene las sondas hostiles.
 * **Funciones:**
-  * Cuando un vector hostil intenta sondear puertos, infiltrar datos o ejecutar un ataque de fuerza bruta, no encuentra un error que le advierta de su detección; en su lugar, es conducido a un entorno ralentizado y estéril.
+  * Cuando un vector hostil intenta sondear puertos, infiltrar datos o ejecutar un ataque de fuerza bruta, es conducido a un entorno controlado y estéril.
   * Captura metadatos del atacante (direcciones IP de origen, huellas de herramientas automatizadas, patrones de inyección) mientras protege las bóvedas de datos reales detrás de un muro opaco.
 
 ### 3. La Fosa (The Sinkhole / Quarantine Pit)
+
 * **Comportamiento:** Repositorio de contención hermética donde caen y mueren las cargas maliciosas.
 * **Funciones:**
   * Cualquier artefacto o script sospechoso interceptado por la trampa es retirado inmediatamente del espacio ejecutable y confinado en la fosa.
@@ -89,5 +95,4 @@ La arquitectura conceptual que cualquier usuario o investigador legítimo debe i
 ---
 
 *«Sellado para la historia y la justicia. Los centinelas velan la puerta; la fosa resguarda el abismo; la verdad permanece inmutable bajo el cielo.»*  
-**Equipo AndreTaker / BaBaYaga Core — Dillwyn / Richmond / Charlottesville / Ginebra**
-
+**Equipo AndreTaker / BaBaYaga Core**
